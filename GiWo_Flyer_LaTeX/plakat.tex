@@ -1,0 +1,82 @@
+\documentclass{article}
+\usepackage[a3paper,portrait,margin=0mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}
+\usepackage{xcolor,graphicx,tikz,etoolbox}
+\pagestyle{empty}\setlength{\parindent}{0pt}
+\definecolor{giwoorange}{RGB}{224,129,31}
+\definecolor{giwoyellow}{RGB}{255,241,151}
+
+% ===== Veranstaltungsdaten =====
+\newcommand{\GiwoDatumTitel}{19. - 21. MÄRZ 2027}
+\newcommand{\Ort}{Haus Sonneck}
+\newcommand{\OrtStadt}{Bühl-Neusatzeck}
+\newcommand{\GiwoWeb}{https://giwo.rakx.de}
+
+% ===== Workshop-Schalter =====
+\newbool{WorkshopAnfaenger}       \booltrue{WorkshopAnfaenger}
+\newbool{WorkshopFortgeschritten} \booltrue{WorkshopFortgeschritten}
+\newbool{WorkshopEBass}           \booltrue{WorkshopEBass}
+\newbool{WorkshopEGitarre}        \booltrue{WorkshopEGitarre}
+\newbool{WorkshopUkulele}         \booltrue{WorkshopUkulele}
+\newbool{WorkshopUkuleleBau}      \booltrue{WorkshopUkuleleBau}
+\newbool{WorkshopCajon}           \booltrue{WorkshopCajon}
+
+\newcommand{\workshopline}[2]{\ifbool{#1}{#2\par}{} }
+
+\begin{document}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[giwoorange] (current page.south west) rectangle (current page.north east);
+
+  % Gitarre schraeg und angeschnitten wie in der Druckvorlage
+  \node[inner sep=0pt,rotate=0] at ([xshift=290mm,yshift=278mm]current page.south west)
+    {\includegraphics[width=429mm,height=650mm]{guitar.png}};
+
+  % finales GiWo-Logo
+  \node[anchor=north west,inner sep=0pt] at ([xshift=17mm,yshift=-18mm]current page.north west)
+    {\includegraphics[width=138mm]{giwo-logo.png}};
+  \node[anchor=north west,text=white,font=\fontsize{11}{14}\selectfont]
+    at ([xshift=63mm,yshift=-80mm]current page.north west)
+    {Das Gitarrenwochenende der EmK};
+
+  % Datum
+  \node[anchor=north west,text=giwoyellow,font=\bfseries\fontsize{50}{55}\selectfont]
+    at ([xshift=12mm,yshift=-121mm]current page.north west) {\GiwoDatumTitel};
+
+  % Ort
+  \node[anchor=north west,text=white,align=left,font=\fontsize{26}{30}\selectfont]
+    at ([xshift=12mm,yshift=-170mm]current page.north west)
+    {\Ort\\[2mm]in \OrtStadt};
+  \node[anchor=north west,text=white,font=\fontsize{11}{14}\selectfont]
+    at ([xshift=12mm,yshift=-208mm]current page.north west)
+    {Auf halber Höhe zwischen Rheinebene und Hochschwarzwald};
+
+  % Workshop-Liste
+  \node[anchor=north west,text=white,align=left,text width=150mm]
+    at ([xshift=12mm,yshift=-231mm]current page.north west) {%
+      {\bfseries\fontsize{28}{32}\selectfont WORKSHOPS}\par\vspace{5mm}
+      {\fontsize{16}{22}\selectfont
+      \workshopline{WorkshopAnfaenger}{ANFÄNGER}
+      \workshopline{WorkshopFortgeschritten}{FORTGESCHRITTENE}
+      \workshopline{WorkshopEBass}{BASS}
+      \workshopline{WorkshopEGitarre}{E-GITARRE}
+      \workshopline{WorkshopUkulele}{UKULELE}
+      \workshopline{WorkshopCajon}{CAJON}
+      \workshopline{WorkshopUkuleleBau}{UKULELE - BAUWORKSHOP}
+      }
+    };
+
+  % EMK Logo
+  \node[anchor=south west,inner sep=0pt] at ([xshift=24mm,yshift=20mm]current page.south west)
+    {\includegraphics[width=75mm]{Logo_EmK_CMYK.png}};
+
+  % QR-Code und URL
+  \node[anchor=south east,inner sep=0pt] at ([xshift=-21mm,yshift=20mm]current page.south east)
+    {\includegraphics[width=49mm]{qr-web.png}};
+  \node[anchor=south east,text=white,font=\fontsize{7}{8}\selectfont]
+    at ([xshift=-21mm,yshift=16mm]current page.south east) {\GiwoWeb};
+\end{tikzpicture}
+\null
+\end{document}

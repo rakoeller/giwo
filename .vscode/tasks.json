@@ -1,0 +1,52 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "LaTeX: Flyer",
+      "type": "process",
+      "command": "latexmk",
+      "args": [
+        "-pdf",
+        "-g",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-halt-on-error",
+        "flyer.tex"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/GiWo_Flyer_LaTeX"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "LaTeX: Plakat",
+      "type": "process",
+      "command": "latexmk",
+      "args": [
+        "-pdf",
+        "-g",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-halt-on-error",
+        "plakat.tex"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/GiWo_Flyer_LaTeX"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "LaTeX: Flyer und Plakat",
+      "dependsOn": [
+        "LaTeX: Flyer",
+        "LaTeX: Plakat"
+      ],
+      "dependsOrder": "sequence",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+\documentclass[9pt]{article}
+\usepackage[a4paper,landscape,margin=0mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+\usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}
+\usepackage{xcolor,graphicx,tikz,enumitem,pifont,etoolbox}
+\pagestyle{empty}\setlength{\parindent}{0pt}
+\definecolor{giwoorange}{RGB}{224,129,31}\definecolor{workgray}{RGB}{166,166,166}
+\newcommand{\GiwoDatumTitel}{19. - 21. MÄRZ 2027}
+\newcommand{\GiwoDatumKurz}{19.-21.3.2027}
+\newcommand{\Preis}{90}\newcommand{\PreisErm}{65}
+\newcommand{\Ort}{Haus Sonneck}\newcommand{\OrtStadt}{Bühl-Neusatzeck}
+% Abstand der Innenseite vom oberen Blattrand
+\newcommand{\TextseiteOben}{6mm}
+% Workshop-Schalter: true = anzeigen, false = ausblenden
+\newbool{WorkshopAnfaenger}       \booltrue{WorkshopAnfaenger}
+\newbool{WorkshopFortgeschritten} \booltrue{WorkshopFortgeschritten}
+\newbool{WorkshopEGitarre}        \booltrue{WorkshopEGitarre}
+\newbool{WorkshopEBass}           \booltrue{WorkshopEBass}
+\newbool{WorkshopUkulele}         \booltrue{WorkshopUkulele}
+\newbool{WorkshopCajon}           \booltrue{WorkshopCajon}
+\newbool{SpezialMusiktheorie}     \booltrue{SpezialMusiktheorie}
+\newbool{SpezialUkulele}          \booltrue{SpezialUkulele}
+\newbool{SpezialHarmonielehre}    \booltrue{SpezialHarmonielehre}
+\newcommand{\cb}{\raisebox{.1ex}{\fbox{\rule{0pt}{1.3mm}\rule{1.3mm}{0pt}}}}
+\newcommand{\note}{\raisebox{.15ex}{\tiny\textbullet}}
+\newcommand{\workshop}[3]{\noindent\colorbox{workgray}{\parbox{.965\linewidth}{\vspace*{1.2mm}\color{white}\bfseries #1\ifstrempty{#2}{}{\\[-1pt]\normalfont\footnotesize #2}\vspace{1.2mm}}}\par\noindent\parbox{.965\linewidth}{\vspace*{1.2mm}\normalsize #3\vspace{1.2mm}}\par\vspace{1.3mm}}
+\begin{document}
+% ==================== AUSSENSEITE ====================
+\begin{tikzpicture}[remember picture,overlay]
+\fill[white] (current page.south west) rectangle ([xshift=99mm]current page.north west);
+\fill[giwoorange] ([xshift=99mm]current page.south west) rectangle (current page.north east);
+\node[anchor=south east,inner sep=0pt] at ([xshift=48mm]current page.south east) {\includegraphics[height=205mm]{guitar.png}};
+\node[anchor=north west,inner sep=0pt] at ([xshift=198mm,yshift=-5mm]current page.north west) {\includegraphics[width=79mm]{giwo-logo.png}};
+\node[anchor=north west,text=white,font=\small] at ([xshift=218mm,yshift=-39mm]current page.north west) {Das Gitarrenwochenende der EmK};
+\node[anchor=north west,text=yellow!30,font=\bfseries\Large] at ([xshift=198mm,yshift=-62mm]current page.north west) {\GiwoDatumTitel};
+\node[anchor=north west,text=white,font=\Large] at ([xshift=198mm,yshift=-91mm]current page.north west) {\Ort};
+\node[anchor=north west,text=white,font=\Large] at ([xshift=198mm,yshift=-104mm]current page.north west) {in \OrtStadt};
+\node[anchor=north west,text=white,font=\small,align=left] at ([xshift=198mm,yshift=-119mm]current page.north west) {Auf halber Höhe zwischen\\[2mm]Rheinebene und Hochschwarzwald};
+\node[anchor=south west,inner sep=0pt] at ([xshift=105mm,yshift=9mm]current page.south west) {\includegraphics[width=28mm]{Logo_EmK_CMYK.png}};
+\node[anchor=south west,inner sep=0pt] at ([xshift=200mm,yshift=9mm]current page.south west) {\includegraphics[width=28mm]{Logo_EmK_CMYK.png}};
+\node[anchor=north west,inner sep=0pt] at ([xshift=140mm,yshift=-101mm]current page.north west) {\includegraphics[width=34mm]{qr-web.png}};
+\node[anchor=north west,font=\tiny] at ([xshift=105mm,yshift=-103mm]current page.north west) {https://giwo.rakx.de};
+\node[anchor=north west,inner sep=0pt] at ([xshift=140mm,yshift=-143mm]current page.north west) {\includegraphics[width=34mm]{qr-youtube.png}};
+\node[anchor=north west,font=\tiny,align=left] at ([xshift=104mm,yshift=-146mm]current page.north west) {Youtube:\\GiWo Corona-Aktion 2021};
+\node[anchor=north west,font=\tiny,align=left] at ([xshift=140mm,yshift=-181mm]current page.north west) {https://www.emk.de\\https://www.emk-jugend.de\\https://www.facebook.com/emkgiwo/};
+\end{tikzpicture}
+\null\newpage
+% ==================== INNENSEITE ====================
+\begin{tikzpicture}[remember picture,overlay]
+\draw[densely dotted,line width=.7pt] ([xshift=198mm]current page.south west) -- ([xshift=198mm]current page.north west);
+\end{tikzpicture}
+\par\vspace*{\TextseiteOben}\noindent\hspace*{8mm}
+\begin{minipage}[t][190mm][t]{88mm}
+{\fontsize{17}{18}\selectfont\bfseries GiWo}\par\vspace{1mm}
+\normalsize
+Kennst Du diese Situation? Ein tolles Programm ist vorbereitet. Alles klappt wie am Schnürchen. Bis auf diesen einen peinlichen Moment: wir wollen singen.\\
+Wieder einmal ist „Berthold” nicht da. Der kann Gitarre spielen. Ohne ihn geht in punkto Musik nichts!\par\vspace{4mm}
+Das muss nicht so sein! Denn es gibt das GiWo der Evangelisch-methodistischen Kirche! Wir bieten ein breites Angebot für Anfänger, Fortgeschrittene, E-Gitarristen, E-Bassisten und auch Ukulele!\par\vspace{4mm}
+Bitte vergesst nicht bei der Anmeldung Euren Workshop anzukreuzen (ihr müsst euch für einen entscheiden!) und euch gitarrenmäßig selbst einzuschätzen. Ihr helft uns damit unheimlich bei der Planung.\par\vspace{4mm}
+{\bfseries Noch einige Fakten:}\par\vspace{1mm}
+Kosten: \Preis\ € Unterkunft im Mehrbett-Zimmer, alles incl. Verpflegung und Arbeitsmaterial.\\
+Schüler und Studenten bis 26 Jahre: \PreisErm\ €.\par\vspace{4mm}
+Bitte überweist nach der Anmeldung und der Teilnahmebestätigung, den Teilnehmerbeitrag auf unser GiWo-Konto:\\
+DE18 6645 0050 0004 9376 21.\\
+Bei Abmeldung wird eine Bearbeitungsgebühr von 10 € Euro erhoben!\par\vspace{4mm}
+Mitzubringen: Gitarre! (bzw. Bass/Ukulele), Spannbezug, Kopfkissenbezug, Schlafsack, persönliche Sachen.\par\vspace{4mm}
+Anreise: Freitag bis 18.00 Uhr\\
+Ende: Sonntag ca. um 15.00 Uhr\\
+Altersgrenzen: 14-99 Jahre\par\vspace{4mm}
+Das Ganze wird im Haus Sonneck in Bühl-Neusatzeck stattfinden. Malerisch gelegen zwischen der Rheinebene und den Höhen des Hochschwarzwalds. Eine genaue Wegbeschreibung wird mit der Anmeldebestätigung verschickt.
+\end{minipage}\hspace{8mm}
+\begin{minipage}[t][190mm][t]{86mm}
+{\fontsize{17}{18}\selectfont\bfseries Workshopangebote}\par\vspace{2mm}
+\ifbool{WorkshopAnfaenger}{\workshop{Anfänger - Workshops}{For bloody Greenhorns}{\note\ die ersten Akkorde \quad \note\ einfache Schlagtechniken \quad \note\ Songs zum Mitsingen \quad \note\ Grundlagen \note}}{}
+\ifbool{WorkshopFortgeschritten}{\workshop{Fortgeschrittenen - Workshops}{}{\note\ 1/8 \& 1/16 Rhythmik \quad \note\ Schlagtechnik \quad \note\ Barréakkorde \quad \note\ Besondere \& erweiterte Akkorde (maj, sus, 7, 9, 7, 2 usw.) \note\ Picking \& Tabulatur \note\ Improvisation \note}}{}
+\ifbool{WorkshopEGitarre}{\workshop{E-Gitarren - Workshop}{Für E-Gitarristen und solche, die es werden wollen}{\note\ Solo- und Rhythmustechnik \note\ Spielen nach Leadsheets \note\ Sound (clean, verzerrt) \note\ Rolle der E-Gitarre im Bandgefüge \note\ Liedbeispiele in versch. Stilistiken \note}}{}
+\ifbool{WorkshopEBass}{\workshop{E-Bass - Workshop}{Für E-Bassisten und solche, die es werden wollen}{\note\ Rhythmustechnik \note\ Spiel in der Band \note\ Spielen nach Akkorden \note\ Verschiedene Musikstile \note}}{}
+\ifbool{WorkshopUkulele}{\workshop{Ukulele / Ukulele-Bauworkshop (+ 20,-- Euro Materialkosten)}{Für Anfänger und Gitarristen, die sich verkleinern wollen}{\note\ Akkorde \note\ Schlagtechniken \note\ Hawaii \note}}{}
+\ifbool{WorkshopCajon}{\workshop{Cajon-Workshop}{Für alle, die Rhythmusgefühl haben}{\note\ Das portable Schlagzeug spielen lernen! \note}}{}
+\footnotesize
+Am Samstagnachmittag werden folgende Spezialworkshops angeboten:\\
+\hspace*{4mm}- Musiktheorie: Grundlagen für Gitarristen\\
+\hspace*{4mm}- Ukulele Schnupperworkshop (Instrumente vorhanden)\\
+\hspace*{4mm}- Harmonielehre fortgeschritten\par\vspace{1mm}
+Lust bekommen? Dann fehlt jetzt nur noch die Anmeldung.\\
+Also bis dann\\
+Stefan Gerstenmeyer, Martin Metzger \& Team\par\vspace{2mm}
+{\bfseries Anmelden bei:}\\
+Martin Metzger\\Königsberger Ring 44\\77933 Lahr\\Tel. 07821/983613\\
+E-mail: martin.metzger@emk.de, Internet: http://giwo.rakx.de
+\end{minipage}\hspace{12mm}
+\begin{minipage}[t][190mm][t]{87mm}
+{\fontsize{17}{18}\selectfont\bfseries Anmeldung}\par\vspace{2mm}
+\small
+Ja, ich melde mich zum Gitarrenwochenende vom \GiwoDatumKurz\\ verbindlich an.\par\vspace{4mm}
+\begin{tabular}{@{}ll@{}}Name:&\rule{43mm}{.3pt}\\[2mm]Anschrift:&\rule{43mm}{.3pt}\\[2mm]&\rule{43mm}{.3pt}\\[2mm]Telefon:&\rule{43mm}{.3pt}\\[2mm]E-mail:&\rule{43mm}{.3pt}\\[2mm]Geburtsdatum:&\rule{43mm}{.3pt}\\[2mm]Unterschrift:&\rule{43mm}{.3pt}\end{tabular}\par\vspace{2mm}
+Unter 18? Dann bitte eine(n) Erziehungsberechtige(n) unterschreiben lassen: \rule{28mm}{.3pt}\par\vspace{3mm}
+{\bfseries Workshop (\Preis €/\PreisErm €):}\\
+\cb\ Gitarre Anfänger\\\cb\ Gitarre Fortgeschritten\\\cb\ E-Gitarre\\\cb\ E-Bass\\\cb\ Ukulele\\\cb\ Cajon\\\cb\ Ukulele Bauworkshop (+20€)\par\vspace{2mm}
+{\bfseries Wie schätzt Du Dich selber ein?}\\
+\cb\ blutiger Anfänger\\\cb\ kenn ein paar Akkorde\\\cb\ kann Lieder begleiten\\\cb\ kann gut Gitarre/Bass/Ukulele spielen\\\cb\ kann Barré Akkorde\\\cb\ kann Zupfen\par\vspace{2mm}
+- spiele seit \rule{8mm}{.3pt} Jahren Gitarre/Bass/Ukulele\\
+ich spiele \cb\ tägl. \cb\ wöchentl. \cb\ monatl. \cb\ jährl.\par\vspace{2mm}
+- Meine Motivation/Einsatzbereich (z.B. für mich selbst, WesleyScouts, Band, Straßenmusik ...):\\[2mm]
+\rule{75mm}{.3pt}\\[3mm]\rule{75mm}{.3pt}\\[3mm]\rule{75mm}{.3pt}\par\vspace{3mm}
+\cb\ Ich spiele noch ein anderes Instrument,\\\hspace*{3mm} nämlich: \rule{48mm}{.3pt}\\[2mm]
+\cb\ Ich möchte vegetarisch essen\\[2mm]
+\cb\ Ich benötige ein Leihinstrument
+\end{minipage}
+\end{document}
