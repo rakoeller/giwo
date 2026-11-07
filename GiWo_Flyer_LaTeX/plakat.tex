@@ -3,11 +3,12 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[ngerman]{babel}
-\usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}
+\usepackage[default]{sourcesanspro}
 \usepackage{xcolor,graphicx,tikz,etoolbox}
 \pagestyle{empty}\setlength{\parindent}{0pt}
-\definecolor{giwoorange}{RGB}{224,129,31}
-\definecolor{giwoyellow}{RGB}{255,241,151}
+\definecolor{giwoolive}{RGB}{97,125,87}
+\definecolor{giwooliveLight}{RGB}{113,139,97}
+\definecolor{giwogold}{RGB}{243,209,118}
 
 % ===== Veranstaltungsdaten =====
 \newcommand{\GiwoDatumTitel}{19. - 21. MÄRZ 2027}
@@ -28,7 +29,7 @@
 
 \begin{document}
 \begin{tikzpicture}[remember picture,overlay]
-  \fill[giwoorange] (current page.south west) rectangle (current page.north east);
+  \shade[left color=giwoolive,right color=giwooliveLight] (current page.south west) rectangle (current page.north east);
 
   % Gitarre schraeg und angeschnitten wie in der Druckvorlage
   \node[inner sep=0pt,rotate=0] at ([xshift=290mm,yshift=278mm]current page.south west)
@@ -42,11 +43,11 @@
     {Das Gitarrenwochenende der EmK};
 
   % Datum
-  \node[anchor=north west,text=giwoyellow,font=\bfseries\fontsize{50}{55}\selectfont]
+  \node[anchor=north west,text=giwogold,font=\bfseries\fontsize{50}{55}\selectfont]
     at ([xshift=12mm,yshift=-121mm]current page.north west) {\GiwoDatumTitel};
 
   % Ort
-  \node[anchor=north west,text=white,align=left,font=\fontsize{26}{30}\selectfont]
+  \node[anchor=north west,text=white,align=left,font=\bfseries\fontsize{28}{33}\selectfont]
     at ([xshift=12mm,yshift=-170mm]current page.north west)
     {\Ort\\[2mm]in \OrtStadt};
   \node[anchor=north west,text=white,font=\fontsize{11}{14}\selectfont]
@@ -57,7 +58,7 @@
   \node[anchor=north west,text=white,align=left,text width=150mm]
     at ([xshift=12mm,yshift=-231mm]current page.north west) {%
       {\bfseries\fontsize{28}{32}\selectfont WORKSHOPS}\par\vspace{5mm}
-      {\fontsize{16}{22}\selectfont
+      {\bfseries\fontsize{17}{22}\selectfont
       \workshopline{WorkshopAnfaenger}{ANFÄNGER}
       \workshopline{WorkshopFortgeschritten}{FORTGESCHRITTENE}
       \workshopline{WorkshopEBass}{BASS}
@@ -75,7 +76,7 @@
   % QR-Code und URL
   \node[anchor=south east,inner sep=0pt] at ([xshift=-21mm,yshift=20mm]current page.south east)
     {\includegraphics[width=49mm]{qr-web.png}};
-  \node[anchor=south east,text=white,font=\fontsize{7}{8}\selectfont]
+  \node[anchor=south east,text=white,font=\fontsize{8}{10}\selectfont]
     at ([xshift=-21mm,yshift=16mm]current page.south east) {\GiwoWeb};
 \end{tikzpicture}
 \null
