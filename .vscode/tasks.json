@@ -11,10 +11,11 @@
         "-interaction=nonstopmode",
         "-file-line-error",
         "-halt-on-error",
+        "-outdir=../pdf",
         "flyer.tex"
       ],
       "options": {
-        "cwd": "${workspaceFolder}/GiWo_Flyer_LaTeX"
+        "cwd": "${workspaceFolder}/GiWo_Flyer_LaTeX/quellen"
       },
       "problemMatcher": []
     },
@@ -28,10 +29,11 @@
         "-interaction=nonstopmode",
         "-file-line-error",
         "-halt-on-error",
+        "-outdir=../pdf",
         "plakat.tex"
       ],
       "options": {
-        "cwd": "${workspaceFolder}/GiWo_Flyer_LaTeX"
+        "cwd": "${workspaceFolder}/GiWo_Flyer_LaTeX/quellen"
       },
       "problemMatcher": []
     },
@@ -46,6 +48,19 @@
         "kind": "build",
         "isDefault": true
       },
+      "problemMatcher": []
+    },
+    {
+      "label": "Druckbilder exportieren",
+      "type": "process",
+      "command": "swift",
+      "args": [
+        "../tools/export_print_images.swift"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/GiWo_Flyer_LaTeX/quellen"
+      },
+      "dependsOn": "LaTeX: Flyer und Plakat",
       "problemMatcher": []
     }
   ]

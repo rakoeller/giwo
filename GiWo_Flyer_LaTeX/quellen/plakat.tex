@@ -33,13 +33,13 @@
 
   % Gitarre schraeg und angeschnitten wie in der Druckvorlage
   \node[inner sep=0pt,rotate=0] at ([xshift=290mm,yshift=278mm]current page.south west)
-    {\includegraphics[width=429mm,height=650mm]{guitar.png}};
+    {\includegraphics[width=429mm,height=650mm]{../grafiken/guitar.png}};
 
   % finales GiWo-Logo
   \node[anchor=north west,inner sep=0pt] at ([xshift=17mm,yshift=-18mm]current page.north west)
-    {\includegraphics[width=138mm]{giwo-logo.png}};
-  \node[anchor=north west,text=white,font=\fontsize{11}{14}\selectfont]
-    at ([xshift=63mm,yshift=-80mm]current page.north west)
+    {\includegraphics[width=180mm]{../grafiken/giwo_logo_final_white.png}};
+  \node[anchor=north west,text=white,font=\fontsize{25}{15}\selectfont]
+    at ([xshift=63mm,yshift=-90mm]current page.north west)
     {Das Gitarrenwochenende der EmK};
 
   % Datum
@@ -47,18 +47,18 @@
     at ([xshift=12mm,yshift=-121mm]current page.north west) {\GiwoDatumTitel};
 
   % Ort
-  \node[anchor=north west,text=white,align=left,font=\bfseries\fontsize{28}{33}\selectfont]
+  \node[anchor=north west,text=white,align=left,font=\bfseries\fontsize{40}{40}\selectfont]
     at ([xshift=12mm,yshift=-170mm]current page.north west)
     {\Ort\\[2mm]in \OrtStadt};
-  \node[anchor=north west,text=white,font=\fontsize{11}{14}\selectfont]
-    at ([xshift=12mm,yshift=-208mm]current page.north west)
+  \node[anchor=north west,text=white,font=\fontsize{20}{20}\selectfont]
+    at ([xshift=12mm,yshift=-205mm]current page.north west)
     {Auf halber Höhe zwischen Rheinebene und Hochschwarzwald};
 
   % Workshop-Liste
   \node[anchor=north west,text=white,align=left,text width=150mm]
     at ([xshift=12mm,yshift=-231mm]current page.north west) {%
-      {\bfseries\fontsize{28}{32}\selectfont WORKSHOPS}\par\vspace{5mm}
-      {\bfseries\fontsize{17}{22}\selectfont
+      {\color{giwogold}\bfseries\fontsize{34}{32}\selectfont WORKSHOPS}\par\vspace{5mm}
+      {\bfseries\fontsize{25}{40}\selectfont
       \workshopline{WorkshopAnfaenger}{ANFÄNGER}
       \workshopline{WorkshopFortgeschritten}{FORTGESCHRITTENE}
       \workshopline{WorkshopEBass}{BASS}
@@ -71,11 +71,11 @@
 
   % EMK Logo
   \node[anchor=south west,inner sep=0pt] at ([xshift=24mm,yshift=20mm]current page.south west)
-    {\includegraphics[width=75mm]{Logo_EmK_CMYK.png}};
+    {\includegraphics[width=75mm]{../grafiken/Logo_EmK_White.png}};
 
   % QR-Code und URL
   \node[anchor=south east,inner sep=0pt] at ([xshift=-21mm,yshift=20mm]current page.south east)
-    {\includegraphics[width=49mm]{qr-web.png}};
+    {\includegraphics[width=49mm]{../grafiken/qr-web.png}};
   \node[anchor=south east,text=white,font=\fontsize{8}{10}\selectfont]
     at ([xshift=-21mm,yshift=16mm]current page.south east) {\GiwoWeb};
 \end{tikzpicture}

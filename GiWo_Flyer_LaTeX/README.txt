@@ -1,22 +1,13 @@
-GiWo Flyer - LaTeX Vorlage
-==========================
+GiWo Flyer und Plakat
+=====================
 
-Kompilieren:
-  pdflatex flyer.tex
+Die Build-Anleitung steht in ../README.md.
 
-Die wichtigsten variablen Daten stehen am Anfang von flyer.tex:
-  \GiwoDatumTitel
-  \GiwoDatumKurz
-  \Preis
-  \PreisErm
-  \Ort
-  \OrtStadt
+Projektstruktur:
+  quellen/      LaTeX-Quellen
+  grafiken/     Logos, Gitarrenmotiv und QR-Codes
+  pdf/          erzeugte PDFs und LaTeX-Hilfsdateien
+  druckbilder/  PNG-Einzelbilder mit Beschnitt und Schnittmarken
+  tools/        Export-Skript fuer die Druckbilder
 
-Dateien:
-  flyer.tex        LaTeX-Quelle
-  guitar.png       aus dem Original-PDF extrahiertes Gitarrenmotiv
-  giwo-logo.png    aus dem Original-PDF extrahiertes GiWo-Logo
-  qr-web.png       QR-Code Webseite
-  qr-youtube.png   QR-Code Youtube
-
-Die Vorlage ist DIN A4 quer, zweiseitig und in drei Falzfelder gegliedert.
+Der Flyer ist zweiseitig im A4-Querformat, das Plakat im A3-Hochformat.
