@@ -15,11 +15,16 @@ latexmk -pdf -g -interaction=nonstopmode -file-line-error -halt-on-error -outdir
 latexmk -pdf -g -interaction=nonstopmode -file-line-error -halt-on-error -outdir=../pdf plakat.tex
 ```
 
-Die PDFs werden in `GiWo_Flyer_LaTeX/pdf/` abgelegt. In VS Code stehen die Tasks **LaTeX: Flyer**, **LaTeX: Plakat**, **LaTeX: Flyer und Plakat** und **Druckbilder exportieren** zur Verfügung. Der Druckbild-Task baut beide PDFs und exportiert anschließend die PNGs.
+Die PDFs werden in `GiWo_Flyer_LaTeX/pdf/` abgelegt. In VS Code stehen die Tasks **LaTeX: Flyer**, **LaTeX: Plakat**, **LaTeX: Flyer und Plakat**, **Druckbilder exportieren** und **PNG exportieren: Druck + randlos** zur Verfügung. Der PNG-Export-Task baut beide PDFs und exportiert anschließend alle Druck- und randlosen PNGs.
 
 ## Druckbilder erzeugen
 
-Der Task **Druckbilder exportieren** baut zuerst beide PDFs und exportiert dann drei einzelne PNGs nach `GiWo_Flyer_LaTeX/druckbilder/`: Flyer-Außenseite, Flyer-Innenseite und Plakat. Die Bilder werden mit 300 dpi, 3 mm Beschnitt und Schnittmarken ausgegeben. Der Exporter verwendet Swift und die auf macOS vorhandenen PDFKit/Core Image Frameworks.
+Der Task **PNG exportieren: Druck + randlos** baut zuerst beide PDFs und exportiert anschließend sechs PNGs nach `GiWo_Flyer_LaTeX/druckbilder/`:
+
+- `flyer-aussenseite.png`, `flyer-innenseite.png` und `plakat.png`: 300 dpi mit 3 mm Beschnitt und Schnittmarken.
+- `flyer-aussenseite-ohne-rand.png`, `flyer-innenseite-ohne-rand.png` und `plakat-ohne-rand.png`: 300 dpi exakt im Seitenformat, ohne Beschnittzugabe und Schnittmarken.
+
+Der bestehende Task **Druckbilder exportieren** baut ebenfalls beide PDFs und erzeugt alle sechs PNGs. Der Exporter verwendet Swift und die auf macOS vorhandenen PDFKit/Core Image Frameworks.
 
 ## Inhalte anpassen
 

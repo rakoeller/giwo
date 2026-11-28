@@ -18,12 +18,28 @@ struct PrintPage {
     let pdfName: String
     let pageIndex: Int
     let imageName: String
+    let trimImageName: String
 }
 
 let printPages = [
-    PrintPage(pdfName: "flyer.pdf", pageIndex: 0, imageName: "flyer-aussenseite.png"),
-    PrintPage(pdfName: "flyer.pdf", pageIndex: 1, imageName: "flyer-innenseite.png"),
-    PrintPage(pdfName: "plakat.pdf", pageIndex: 0, imageName: "plakat.png")
+    PrintPage(
+        pdfName: "flyer.pdf",
+        pageIndex: 0,
+        imageName: "flyer-aussenseite.png",
+        trimImageName: "flyer-aussenseite-ohne-rand.png"
+    ),
+    PrintPage(
+        pdfName: "flyer.pdf",
+        pageIndex: 1,
+        imageName: "flyer-innenseite.png",
+        trimImageName: "flyer-innenseite-ohne-rand.png"
+    ),
+    PrintPage(
+        pdfName: "plakat.pdf",
+        pageIndex: 0,
+        imageName: "plakat.png",
+        trimImageName: "plakat-ohne-rand.png"
+    )
 ]
 
 func makeBitmapContext(width: Int, height: Int) -> CGContext {
@@ -105,6 +121,9 @@ func export(_ printPage: PrintPage) throws {
     guard let trimImage = trimContext.makeImage() else {
         throw NSError(domain: "PrintImageExport", code: 4, userInfo: [NSLocalizedDescriptionKey: "Could not render \(pdfURL.lastPathComponent)"])
     }
+
+    try writePNG(trimImage, to: outputDirectory.appendingPathComponent(printPage.trimImageName))
+    print("Wrote \(printPage.trimImageName): \(trimWidth)x\(trimHeight) px at 300 dpi")
 
     let expandedWidth = trimWidth + 2 * bleed
     let expandedHeight = trimHeight + 2 * bleed

@@ -1,67 +1,75 @@
 {
-  "version": "2.0.0",
-  "tasks": [
-    {
-      "label": "LaTeX: Flyer",
-      "type": "process",
-      "command": "latexmk",
-      "args": [
-        "-pdf",
-        "-g",
-        "-interaction=nonstopmode",
-        "-file-line-error",
-        "-halt-on-error",
-        "-outdir=../pdf",
-        "flyer.tex"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}/GiWo_Flyer_LaTeX/quellen"
-      },
-      "problemMatcher": []
-    },
-    {
-      "label": "LaTeX: Plakat",
-      "type": "process",
-      "command": "latexmk",
-      "args": [
-        "-pdf",
-        "-g",
-        "-interaction=nonstopmode",
-        "-file-line-error",
-        "-halt-on-error",
-        "-outdir=../pdf",
-        "plakat.tex"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}/GiWo_Flyer_LaTeX/quellen"
-      },
-      "problemMatcher": []
-    },
-    {
-      "label": "LaTeX: Flyer und Plakat",
-      "dependsOn": [
-        "LaTeX: Flyer",
-        "LaTeX: Plakat"
-      ],
-      "dependsOrder": "sequence",
-      "group": {
-        "kind": "build",
-        "isDefault": true
-      },
-      "problemMatcher": []
-    },
-    {
-      "label": "Druckbilder exportieren",
-      "type": "process",
-      "command": "swift",
-      "args": [
-        "../tools/export_print_images.swift"
-      ],
-      "options": {
-        "cwd": "${workspaceFolder}/GiWo_Flyer_LaTeX/quellen"
-      },
-      "dependsOn": "LaTeX: Flyer und Plakat",
-      "problemMatcher": []
-    }
-  ]
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "LaTeX: Flyer",
+			"type": "process",
+			"command": "latexmk",
+			"args": [
+				"-pdf",
+				"-g",
+				"-interaction=nonstopmode",
+				"-file-line-error",
+				"-halt-on-error",
+				"-outdir=../pdf",
+				"flyer.tex"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}/GiWo_Flyer_LaTeX/quellen"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "LaTeX: Plakat",
+			"type": "process",
+			"command": "latexmk",
+			"args": [
+				"-pdf",
+				"-g",
+				"-interaction=nonstopmode",
+				"-file-line-error",
+				"-halt-on-error",
+				"-outdir=../pdf",
+				"plakat.tex"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}/GiWo_Flyer_LaTeX/quellen"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "LaTeX: Flyer und Plakat",
+			"dependsOn": [
+				"LaTeX: Flyer",
+				"LaTeX: Plakat"
+			],
+			"dependsOrder": "sequence",
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Druckbilder exportieren",
+			"type": "process",
+			"command": "swift",
+			"args": [
+				"../tools/export_print_images.swift"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}/GiWo_Flyer_LaTeX/quellen"
+			},
+			"dependsOn": "LaTeX: Flyer und Plakat",
+			"problemMatcher": []
+		},
+		{
+			"label": "PNG exportieren: Druck + randlos",
+			"type": "shell",
+			"command": "cd '${workspaceFolder}/GiWo_Flyer_LaTeX/quellen' && latexmk -pdf -g -interaction=nonstopmode -file-line-error -halt-on-error -outdir=../pdf flyer.tex && latexmk -pdf -g -interaction=nonstopmode -file-line-error -halt-on-error -outdir=../pdf plakat.tex && swift ../tools/export_print_images.swift",
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
 }
